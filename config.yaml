@@ -133,5 +133,5 @@ skills:
     React: "\\breact\\b"
     Node.js: "\\bnode(\\.js)?\\b"
     FastAPI: "\\bfastapi\\b"
-    REST APIs: "\\b(rest api|restful)\\b"
+    REST APIs: "\\b(rest apis?|restful)\\b"
     GraphQL: "\\bgraphql\\b"
