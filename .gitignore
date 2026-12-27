@@ -1,0 +1,14 @@
+# Local environment variables and API secrets
+.env
+*.env
+
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local raw API payloads (never commit third-party job descriptions)
+data/
+*.sqlite
+*.db
