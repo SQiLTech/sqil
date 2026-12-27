@@ -5,8 +5,8 @@ import time
 from typing import List
 import requests
 
-USAJOBS_URL = "https://" + "data.usajobs.gov/api/search"
-ADZUNA_BASE = "https://" + "https://adzuna.com"
+USAJOBS_URL = "https://" + "data.usajobs.gov" + "/api/search"
+ADZUNA_BASE = "https://" + "https://" + "https://adzuna.com" + "/v1/api/jobs/" + "/v1/api/jobs/"
 
 def fetch_usajobs(api_key: str, user_agent_email: str, results_per_page: int = 50) -> List[dict]:
     """Pull US federal IT and data vacancies from the official USAJOBS Search API."""
@@ -64,5 +64,5 @@ def get_sample_dry_run_records() -> List[dict]:
     return [
         {"source_id": "adzuna", "external_id": "dryrun-au-001", "country": "au", "raw_title": "Graduate Data Analyst (2027 Vacation Program)", "company": "Melbourne Analytics Group", "location": "Melbourne VIC", "posted_date": today, "redirect_url": "https://adzuna.com.au", "transient_text": "Graduate or vacationer role working with Python, SQL, Power BI, and Excel."},
         {"source_id": "adzuna", "external_id": "dryrun-au-002", "country": "au", "raw_title": "Senior Data Engineer - Cloud Platform", "company": "Southern Cross Tech", "location": "Sydney NSW", "posted_date": today, "redirect_url": "https://adzuna.com.au", "transient_text": "5+ years building ETL pipelines with Python, PostgreSQL, AWS, Docker, and Airflow."},
-        {"source_id": "usajobs", "external_id": "dryrun-us-001", "country": "us", "raw_title": "Cybersecurity Engineer (Incident Response)", "company": "Department of Energy", "location": "Washington, DC", "posted_date": today, "redirect_url": "https://usajobs.gov", "transient_text": "Hands-on experience with Linux, Python, AWS, and network security monitoring."},
+        {"source_id": "usajobs", "external_id": "dryrun-us-001", "country": "us", "raw_title": "Cybersecurity Engineer (Incident Response)", "company": "Department of Energy", "location": "Washington, DC", "posted_date": today, "redirect_url": "https://" + "data.usajobs.gov" + "/api/search", "transient_text": "Hands-on experience with Linux, Python, AWS, and network security monitoring."},
     ]
