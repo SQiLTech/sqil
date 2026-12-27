@@ -1,0 +1,137 @@
+# SQiL Pipeline Configuration
+# Defines target countries, experience-tier priority rules, canonical CS roles,
+# and word-boundary regular expressions for deterministic skill extraction.
+
+countries:
+  - code: us
+    name: United States
+    region: North America
+    provider: usajobs
+    enabled: true
+  - code: au
+    name: Australia
+    region: Asia-Pacific
+    provider: adzuna
+    enabled: true
+  - code: gb
+    name: United Kingdom
+    region: Europe
+    provider: adzuna
+    enabled: true
+  - code: de
+    name: Germany
+    region: Europe
+    provider: adzuna
+    enabled: true
+  - code: in
+    name: India
+    region: Asia-Pacific
+    provider: adzuna
+    enabled: true
+  - code: za
+    name: South Africa
+    region: Africa
+    provider: adzuna
+    enabled: true
+  - code: ca
+    name: Canada
+    region: North America
+    provider: adzuna
+    enabled: true
+
+experience_rules:
+  internship:
+    - "\\b(intern|internship|co-op|summer analyst|winter analyst|industrial placement|vacation program|vacationer|student placement|werkstudent|praktikum)\\b"
+  senior:
+    - "\\b(senior|sr\\.?|lead|principal|staff|head of|director|manager|iii|iv|architect)\\b"
+    - "\\b([4-9]|1[0-9])\\+?\\s*years?\\b"
+  junior:
+    - "\\b(junior|jr\\.?|graduate|grad|entry[\\s-]level|associate|trainee|0-2\\s*years?|1-2\\s*years?)\\b"
+
+role_rules:
+  - role: Machine Learning / AI Engineer
+    patterns:
+      - "\\b(machine learning|ml engineer|ai engineer|llm engineer|nlp engineer|computer vision|deep learning|applied scientist)\\b"
+  - role: Data Engineer
+    patterns:
+      - "\\b(data engineer|analytics engineer|etl developer|big data|data platform|data pipeline)\\b"
+  - role: Data Scientist
+    patterns:
+      - "\\b(data scientist|quantitative analyst|decision scientist|research scientist)\\b"
+  - role: Data Analyst
+    patterns:
+      - "\\b(data analyst|business intelligence|bi developer|bi analyst|reporting analyst|datenanalyst)\\b"
+  - role: DevOps / Cloud Engineer
+    patterns:
+      - "\\b(devops|site reliability|sre|platform engineer|cloud engineer|cloud architect|infrastructure engineer)\\b"
+  - role: Cybersecurity Engineer
+    patterns:
+      - "\\b(cybersecurity|cyber security|information security|infosec|soc analyst|security engineer|penetration tester|appsec)\\b"
+  - role: Mobile App Developer
+    patterns:
+      - "\\b(ios developer|android developer|react native|flutter|mobile developer|mobile engineer)\\b"
+  - role: QA / Test Automation Engineer
+    patterns:
+      - "\\b(sdet|test automation|qa engineer|quality assurance engineer|automation tester)\\b"
+  - role: Systems / Network Engineer
+    patterns:
+      - "\\b(systems administrator|sysadmin|systems engineer|network engineer|network architect)\\b"
+  - role: Database Administrator
+    patterns:
+      - "\\b(database administrator|dba|database engineer|sql server developer)\\b"
+  - role: Software Engineer
+    patterns:
+      - "\\b(software engineer|software developer|sde|software development engineer|full stack|fullstack|backend|front end|frontend|web developer|softwareentwickler)\\b"
+
+skills:
+  Languages:
+    Python: "\\bpython\\b"
+    SQL: "\\b(sql|t-sql|pl/sql)\\b"
+    JavaScript: "\\b(javascript|js|ecmascript)\\b"
+    TypeScript: "\\btypescript\\b"
+    Java: "\\bjava\\b"
+    C++: "\\bc\\+\\+\\b"
+    C#: "\\bc#\\b"
+    Go: "\\b(golang|go)\\b"
+    Rust: "\\brust\\b"
+    R: "\\br\\b"
+    Bash / Shell: "\\b(bash|shell scripting|powershell)\\b"
+  Databases:
+    PostgreSQL: "\\b(postgres|postgresql)\\b"
+    MySQL: "\\bmysql\\b"
+    MongoDB: "\\bmongodb\\b"
+    Redis: "\\bredis\\b"
+    Snowflake: "\\bsnowflake\\b"
+    BigQuery: "\\bbigquery\\b"
+    DuckDB: "\\bduckdb\\b"
+  Cloud & DevOps:
+    AWS: "\\b(aws|amazon web services)\\b"
+    Azure: "\\b(azure|microsoft azure)\\b"
+    GCP: "\\b(gcp|google cloud)\\b"
+    Docker: "\\bdocker\\b"
+    Kubernetes: "\\b(kubernetes|k8s)\\b"
+    Terraform: "\\bterraform\\b"
+    CI/CD: "\\b(ci/cd|github actions|gitlab ci|jenkins)\\b"
+    Linux: "\\blinux\\b"
+  Data & ML Frameworks:
+    pandas: "\\bpandas\\b"
+    NumPy: "\\bnumpy\\b"
+    scikit-learn: "\\b(scikit-learn|sklearn)\\b"
+    PyTorch: "\\bpytorch\\b"
+    TensorFlow: "\\btensorflow\\b"
+    Apache Spark: "\\b(spark|pyspark)\\b"
+    Airflow: "\\bairflow\\b"
+    dbt: "\\bdbt\\b"
+    Kafka: "\\bkafka\\b"
+  BI & Visualization:
+    Power BI: "\\bpower\\s?bi\\b"
+    Tableau: "\\btableau\\b"
+    Excel: "\\bexcel\\b"
+    Looker: "\\blooker\\b"
+  Web & Engineering:
+    Git: "\\bgit\\b"
+    React: "\\breact\\b"
+    Node.js: "\\bnode(\\.js)?\\b"
+    FastAPI: "\\bfastapi\\b"
+    REST APIs: "\\b(rest api|restful)\\b"
+    GraphQL: "\\bgraphql\\b"
