@@ -4,32 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SQiL | Global Computer Science Labour Market Intelligence</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=JetBrains+Mono:wght@500;600&display=swap">
 <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="topbar">
+<div class="ambient-glow"></div>
+<nav class="glass-nav">
+  <div class="nav-inner">
     <div class="brand">
-      <svg width="38" height="38" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#18181B"/><path d="M11 10V23H18M25 13H19C17.9 13 17 13.9 17 15C17 16.1 17.9 17 19 17H23C24.1 17 25 17.9 25 19V22C25 23.1 24.1 24 23 24H17" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h1>SQiL</h1>
-      <span class="pill-live" id="freshness">Loading live database...</span>
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="11" fill="url(#sqilGrad)"/><defs><linearGradient id="sqilGrad" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#312E81"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs><path d="M11 10V23H18M25 13H19C17.9 13 17 13.9 17 15C17 16.1 17.9 17 19 17H23C24.1 17 25 17.9 25 19V22C25 23.1 24.1 24 23 24H17" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">SQiL</span>
+      <span class="pill-live" id="freshness">Syncing live database...</span>
     </div>
-    <div style="display:flex;gap:8px;align-items:center"><select id="langSelect" class="theme-btn" aria-label="Language"><option value="en">EN</option><option value="de">DE</option><option value="zh">ZH</option><option value="hi">HI</option><option value="fr">FR</option></select><button class="theme-btn" id="themeToggle">Dark Mode</button></div>
+    <div class="nav-actions">
+      <select id="langSelect" class="nav-pill" aria-label="Language"><option value="en">EN</option><option value="de">DE</option><option value="zh">ZH</option><option value="hi">HI</option><option value="fr">FR</option></select>
+      <button class="nav-pill" id="themeToggle">Dark Mode</button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">OPEN LABOUR MARKET OBSERVATORY</div>
+    <h1 class="hero-title">Decode global computer science demand, <em>role by role.</em></h1>
+    <p class="hero-sub" id="heroSub">Filter live global markets and seniority tiers, toggle your technical stack to compute exact 100% posting coverage, and inspect every underlying job listing.</p>
   </header>
-  <p class="hero-sub" id="heroSub">Global Computer Science Labour Market Intelligence. Filter live markets and seniority tiers, toggle your technical stack to see exact 100% posting coverage, and inspect every underlying job listing.</p>
-  <div class="filter-section"><span class="filter-label">Market / Country</span><div class="pill-row" id="countryPills"></div></div>
-  <div class="filter-section"><span class="filter-label">Experience Tier</span><div class="pill-row" id="tierPills"></div></div>
+  <section class="filter-dock">
+    <div class="filter-group"><span class="filter-label">Market / Country</span><div class="pill-row" id="countryPills"></div></div>
+    <div class="filter-group"><span class="filter-label">Experience Tier</span><div class="pill-row" id="tierPills"></div></div>
+  </section>
   <section class="kpi-grid">
-    <div class="card"><span class="filter-label">Sampled CS Postings (30d)</span><div class="kpi-num" id="kpiPostings">0</div></div>
-    <div class="card"><span class="filter-label">Unique Employers</span><div class="kpi-num" id="kpiEmployers">0</div></div>
-    <div class="card"><span class="filter-label">Highest Demand Role</span><div class="kpi-role" id="kpiTopRole">-</div></div>
+    <div class="card kpi-card"><span class="filter-label">Sampled CS Postings</span><div class="kpi-num" id="kpiPostings">0</div><span class="kpi-foot">Deduplicated active roles</span></div>
+    <div class="card kpi-card"><span class="filter-label">Unique Employers</span><div class="kpi-num" id="kpiEmployers">0</div><span class="kpi-foot">Verified hiring organisations</span></div>
+    <div class="card kpi-card"><span class="filter-label">Highest Demand Role</span><div class="kpi-role" id="kpiTopRole">-</div><span class="kpi-foot">Leading share in active filter</span></div>
   </section>
   <div class="main-grid">
     <section class="card">
       <h2 class="sec-title">Factual Skill Coverage Checker</h2>
-      <p class="sec-desc">Tap the skills you know. SQiL checks every sampled posting in real time to count how many require zero missing skills.</p>
-      <div class="filter-section"><span class="filter-label">Target Role</span><div class="pill-row" id="rolePills"></div></div>
+      <p class="sec-desc">Tap the skills in your stack. SQiL checks every sampled posting in real time to count how many require zero missing skills.</p>
+      <div class="filter-group" style="margin-bottom:16px"><span class="filter-label">Target Role</span><div class="pill-row" id="rolePills"></div></div>
       <div class="skill-cloud" id="skillCloud"></div>
       <div class="cov-banner">
         <div class="cov-top">
@@ -37,11 +49,11 @@
           <div class="cov-unlock" id="covNext">Select a role</div>
         </div>
         <div class="bar-bg"><div class="bar-fg" id="covBar" style="width:0%"></div></div>
-        <div style="font-size:12px;color:var(--mute)">Set-intersection overlap across sampled postings, not hiring probability.</div>
+        <div class="cov-note">Set-intersection overlap across sampled postings, not hiring probability.</div>
       </div>
       <div id="unlockList"></div>
     </section>
-    <div style="display:flex;flex-direction:column;gap:20px">
+    <div class="side-col">
       <section class="card">
         <h2 class="sec-title">Normalised Role Demand</h2>
         <p class="sec-desc">Within-market share (%) across active CS postings. Click any role bar to inspect its skill coverage.</p>
@@ -59,15 +71,14 @@
     </div>
   </div>
   <section class="card" style="margin-top:24px">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px">
-      <h2 class="sec-title">Sampled Live Job Listings</h2>
-      <p class="sec-desc" id="jobsSub">Showing verified postings matching your active filters.</p>
+    <div class="jobs-header">
+      <div><h2 class="sec-title">Sampled Live Job Listings</h2><p class="sec-desc" id="jobsSub">Showing verified postings matching your active filters.</p></div>
     </div>
     <div class="jobs-grid" id="jobsGrid"></div>
   </section>
-  <footer style="margin-top:32px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
-    <span>SQiL Labour Market Intelligence &middot; Glass-box SQL &amp; deterministic regex extraction</span>
-    <span>Market data powered by Adzuna &amp; USAJOBS.gov</span>
+  <footer class="site-footer">
+    <span>SQiL Labour Market Intelligence &middot; Built with Fraunces &amp; Figtree &middot; Glass-box SQL &amp; deterministic extraction</span>
+    <span>Market data via USAJOBS.gov, Adzuna, Remotive, Arbeitnow &amp; Jobicy</span>
   </footer>
 </div>
 <script src="/static/translations.js"></script>
