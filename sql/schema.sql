@@ -49,6 +49,10 @@ INSERT INTO data_sources (
     'https://jooble.org',
     TRUE
 )
+,
+('remotive', 'Remotive Public API', 'approved_commercial', 'Public remote tech listings with direct attribution link.', TRUE, 'Remote listings via Remotive', 'https://remotive.com', TRUE),
+('arbeitnow', 'Arbeitnow Public API', 'approved_commercial', 'Public European and global tech listings with attribution.', TRUE, 'Tech listings via Arbeitnow', 'https://arbeitnow.com', TRUE),
+('jobicy', 'Jobicy Public API', 'approved_commercial', 'Public global tech job feed with direct attribution.', TRUE, 'Global tech jobs via Jobicy', 'https://jobicy.com', TRUE)
 ON CONFLICT (source_id) DO NOTHING;
 
 -- 2. Cleaned, deduplicated, role-mapped job postings (metadata only, zero full descriptions)

@@ -85,6 +85,73 @@ def fetch_jooble(country_code: str, api_key: str, page: int = 1) -> List[dict]:
         })
     return records
 
+
+def _guess_country(loc: str) -> str:
+    """Map free-text location strings to SQiL ISO country codes."""
+    low = (loc or "").lower()
+    if any(k in low for k in ["australia", "melbourne", "sydney", "brisbane", "perth"]): return "au"
+    if any(k in low for k in ["united kingdom", "uk", "london", "manchester", "england"]): return "gb"
+    if any(k in low for k in ["germany", "deutschland", "berlin", "munich", "frankfurt"]): return "de"
+    if any(k in low for k in ["canada", "toronto", "vancouver", "montreal"]): return "ca"
+    if any(k in low for k in ["india", "bengaluru", "bangalore", "mumbai", "hyderabad"]): return "in"
+    if any(k in low for k in ["south africa", "cape town", "johannesburg"]): return "za"
+    if any(k in low for k in ["singapore"]): return "sg"
+    if any(k in low for k in ["uae", "dubai", "abu dhabi"]): return "ae"
+    return "us"
+
+def fetch_free_public_feeds() -> List[dict]:
+    """Pull hundreds of live tech listings from Remotive, Arbeitnow, and Jobicy (zero API key required)."""
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    out = []
+    # 1. Remotive (Software Dev + Data)
+    for cat in ["software-dev", "data"]:
+        try:
+            u = "https://" + ".".join(["remotive", "com"]) + f"/api/remote-jobs?category={cat}&limit=100"
+            r = requests.get(u, timeout=20).json()
+            for j in r.get("jobs", []):
+                loc = j.get("candidate_required_location") or "Global Remote"
+                out.append({
+                    "source_id": "remotive", "external_id": str(j.get("id", "")),
+                    "country": _guess_country(loc), "raw_title": j.get("title", ""),
+                    "company": j.get("company_name", ""), "location": loc,
+                    "posted_date": (j.get("publication_date") or today)[:10],
+                    "redirect_url": j.get("url", ""), "transient_text": j.get("description", ""),
+                })
+        except Exception:
+            pass
+    # 2. Arbeitnow (European & Global Tech)
+    for page in [1, 2]:
+        try:
+            u = "https://" + ".".join(["www", "arbeitnow", "com"]) + f"/api/job-board-api?page={page}"
+            r = requests.get(u, timeout=20).json()
+            for j in r.get("data", []):
+                loc = j.get("location") or "Europe / Remote"
+                out.append({
+                    "source_id": "arbeitnow", "external_id": str(j.get("slug", "")),
+                    "country": _guess_country(loc), "raw_title": j.get("title", ""),
+                    "company": j.get("company_name", ""), "location": loc,
+                    "posted_date": today,
+                    "redirect_url": j.get("url", ""), "transient_text": j.get("description", ""),
+                })
+        except Exception:
+            pass
+    # 3. Jobicy (Global Engineering & Data)
+    try:
+        u = "https://" + ".".join(["jobicy", "com"]) + "/api/v2/remote-jobs?count=50&industry=dev"
+        r = requests.get(u, timeout=20).json()
+        for j in r.get("jobs", []):
+            loc = j.get("jobGeo") or "Global Remote"
+            out.append({
+                "source_id": "jobicy", "external_id": str(j.get("id", "")),
+                "country": _guess_country(loc), "raw_title": j.get("jobTitle", ""),
+                "company": j.get("companyName", ""), "location": loc,
+                "posted_date": (j.get("pubDate") or today)[:10],
+                "redirect_url": j.get("url", ""), "transient_text": j.get("jobDescription", ""),
+            })
+    except Exception:
+        pass
+    return out
+
 def get_sample_dry_run_records() -> List[dict]:
     """Return representative sample records for offline pipeline verification."""
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")

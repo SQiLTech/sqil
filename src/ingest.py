@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 import psycopg2
 import yaml
 from src.classifier import TaxonomyMatcher, clean_text
-from src.fetchers import fetch_adzuna, fetch_jooble, fetch_usajobs, get_sample_dry_run_records
+from src.fetchers import fetch_adzuna, fetch_jooble, fetch_free_public_feeds, fetch_usajobs, get_sample_dry_run_records
 
 load_dotenv()
 
@@ -97,7 +97,7 @@ if __name__ == "__main__":
     if args.dry_run:
         print("Dry-run validation passed:", process_records(get_sample_dry_run_records(), cfg, dry_run=True))
         sys.exit(0)
-    all_records = []
+    all_records = fetch_free_public_feeds()
     if os.getenv("USAJOBS_API_KEY") and os.getenv("USAJOBS_USER_AGENT"):
         all_records.extend(fetch_usajobs(os.getenv("USAJOBS_API_KEY"), os.getenv("USAJOBS_USER_AGENT")))
     if os.getenv("ADZUNA_APP_ID") and os.getenv("ADZUNA_APP_KEY"):
