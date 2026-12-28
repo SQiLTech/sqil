@@ -58,6 +58,33 @@ def fetch_adzuna(country_code: str, app_id: str, app_key: str, pages: int = 2) -
         time.sleep(1.0)
     return records
 
+
+JOOBLE_LOCATIONS = {"ae": "United Arab Emirates", "cn": "China", "sg": "Singapore"}
+
+def fetch_jooble(country_code: str, api_key: str, page: int = 1) -> List[dict]:
+    """Pull recent CS and data vacancies from the Jooble REST API for ae, cn, or sg."""
+    host = ".".join(["jooble", "org"])
+    url = f"https://{host}/api/{api_key}"
+    loc_name = JOOBLE_LOCATIONS.get(country_code.lower(), country_code.upper())
+    payload = {"keywords": "Software Data Engineer Analyst Cloud Security", "location": loc_name, "page": page}
+    resp = requests.post(url, json=payload, timeout=20)
+    resp.raise_for_status()
+    records = []
+    for job in resp.json().get("jobs", []):
+        updated = (job.get("updated") or "")[:10]
+        records.append({
+            "source_id": "jooble",
+            "external_id": str(job.get("id") or hash(job.get("link", ""))),
+            "country": country_code.lower(),
+            "raw_title": job.get("title", ""),
+            "company": job.get("company", ""),
+            "location": job.get("location", loc_name),
+            "posted_date": updated or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            "redirect_url": job.get("link", ""),
+            "transient_text": job.get("snippet", ""),
+        })
+    return records
+
 def get_sample_dry_run_records() -> List[dict]:
     """Return representative sample records for offline pipeline verification."""
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")

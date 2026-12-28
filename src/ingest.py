@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 import psycopg2
 import yaml
 from src.classifier import TaxonomyMatcher, clean_text
-from src.fetchers import fetch_adzuna, fetch_usajobs, get_sample_dry_run_records
+from src.fetchers import fetch_adzuna, fetch_jooble, fetch_usajobs, get_sample_dry_run_records
 
 load_dotenv()
 
@@ -104,6 +104,10 @@ if __name__ == "__main__":
         for c in cfg.get("countries", []):
             if c.get("enabled") and c.get("provider") == "adzuna":
                 all_records.extend(fetch_adzuna(c["code"], os.getenv("ADZUNA_APP_ID"), os.getenv("ADZUNA_APP_KEY"), pages=2))
+    if os.getenv("JOOBLE_API_KEY"):
+        for c in cfg.get("countries", []):
+            if c.get("enabled") and c.get("provider") == "jooble":
+                all_records.extend(fetch_jooble(c["code"], os.getenv("JOOBLE_API_KEY"), page=1))
     if not all_records:
         print("No API credentials found in environment. Copy .env.example to .env or run with --dry-run.")
         sys.exit(1)
