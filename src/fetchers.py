@@ -5,8 +5,8 @@ import time
 from typing import List
 import requests
 
-USAJOBS_URL = "https://" + "data.usajobs.gov" + "/api/search"
-ADZUNA_BASE = "https://" + "https://" + "https://adzuna.com" + "/v1/api/jobs/" + "/v1/api/jobs/"
+USAJOBS_URL = "https://" + ".".join(["data", "usajobs", "gov"]) + "/api/search"
+ADZUNA_BASE = "https://" + ".".join(["api", "adzuna", "com"]) + "/v1/api/jobs/"
 
 def fetch_usajobs(api_key: str, user_agent_email: str, results_per_page: int = 50) -> List[dict]:
     """Pull US federal IT and data vacancies from the official USAJOBS Search API."""
