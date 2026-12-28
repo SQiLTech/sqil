@@ -116,7 +116,7 @@ function render() {
   unlocks.slice(0, 5).forEach(u => {
     const d = document.createElement("div");
     d.className = "unlock-row";
-    d.innerHTML = `<span><strong>${u.skill}</strong> <span style="color:var(--mute)">(in ${u.mentions} uncovered ads)</span></span><span style="font-family:JetBrains Mono,monospace;color:var(--accent-2);font-weight:700">+${u.direct} direct unlocks</span>`;
+    d.innerHTML = `<span><strong>${u.skill}</strong> <span style="color:var(--mute)">(in ${u.mentions} uncovered ads)</span></span><span style="font-family:JetBrains Mono,monospace;color:var(--ink);font-weight:700">+${u.direct} direct unlocks</span>`;
     uList.appendChild(d);
   });
 
