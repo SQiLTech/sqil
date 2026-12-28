@@ -146,7 +146,7 @@ async function init() {
   const data = await res.json();
   STATE.postings = data.postings;
   STATE.skills = data.skills;
-  document.getElementById("freshness").textContent = (data.is_live ? "LIVE DB " : "PREVIEW ") + data.last_updated;
+  document.getElementById("freshness").innerHTML = `<span class="live-dot"></span>${data.is_live ? "LIVE DB " : "PREVIEW "}${data.last_updated}`;
   const countries = ["ALL", ...new Set(data.postings.map(p => p.country))];
   const cBox = document.getElementById("countryPills");
   countries.forEach(c => {
@@ -188,5 +188,24 @@ document.getElementById("aiBtn").onclick = async () => {
   const d = await r.json();
   box.innerHTML = `<strong>Tool: ${d.tool_used}</strong><br>${d.answer}`;
 };
+
+
+// Pointer spotlight glow across cards and job listings
+document.addEventListener("pointermove", (e) => {
+  const target = e.target.closest(".card, .job-card");
+  if (!target) return;
+  const rect = target.getBoundingClientRect();
+  target.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+  target.style.setProperty("--my", `${e.clientY - rect.top}px`);
+}, { passive: true });
+
+// Allow horizontal trackpad/wheel swiping on pill rows
+document.querySelectorAll(".pill-row").forEach(row => {
+  row.addEventListener("wheel", (e) => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && row.scrollWidth > row.clientWidth) {
+      row.scrollLeft += e.deltaY;
+    }
+  }, { passive: true });
+});
 
 init();
