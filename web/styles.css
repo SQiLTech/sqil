@@ -1,62 +1,66 @@
 :root {
-  --bg: #FAF9F6; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E5E7EB;
-  --ink: #1E293B; --mute: #64748B; --accent: #0057FF; --accent-2: #059669;
-  --accent-soft: rgba(0, 87, 255, 0.08); --shadow: 0 10px 30px rgba(11, 19, 36, 0.06);
+  --bg: #FAFAFA; --surface: #FFFFFF; --surface-2: #F4F4F5; --border: #E4E4E7;
+  --ink: #18181B; --mute: #71717A; --accent: #18181B; --accent-2: #4F46E5;
+  --accent-soft: #F4F4F5; --shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 [data-theme="dark"] {
-  --bg: #0F172A; --surface: #1E293B; --surface-2: #273549; --border: #334155;
-  --ink: #F1F5F9; --mute: #94A3B8; --accent: #3B82F6; --accent-2: #10B981;
-  --accent-soft: rgba(59, 130, 246, 0.14); --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  --bg: #09090B; --surface: #121215; --surface-2: #1C1C21; --border: #27272A;
+  --ink: #F4F4F5; --mute: #A1A1AA; --accent: #FAFAFA; --accent-2: #818CF8;
+  --accent-soft: #1C1C21; --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 * { box-sizing: border-box; }
-body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; line-height: 1.6;  margin: 0; background: var(--bg); color: var(--ink); font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; transition: background 0.25s, color 0.25s; }
-.wrap { max-width: 1160px; margin: 0 auto; padding: 24px 20px 80px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.6; transition: background 0.2s, color 0.2s; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px; }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
-.brand { display: flex; align-items: center; gap: 14px; }
-.brand h1 { font-family: "Outfit", "Inter", sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.025em; letter-spacing: -0.02em; margin: 0; line-height: 1; }
-.pill-live { font-family: "IBM Plex Mono", monospace; font-size: 12px; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); }
-.theme-btn { cursor: pointer; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font: 600 13px "Plus Jakarta Sans", sans-serif; }
-.hero-sub { color: var(--mute); font-size: 16px; max-width: 720px; margin: 14px 0 22px; line-height: 1.55; }
-.filter-section { margin-bottom: 18px; }
-.filter-label { font: 700 11px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mute); margin-bottom: 8px; display: block; }
-.pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.chip { cursor: pointer; padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font: 600 13px "Plus Jakarta Sans", sans-serif; transition: all 0.15s; }
-.chip:hover { border-color: var(--accent); }
-.chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-.kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 22px 0; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px 22px; box-shadow: var(--shadow); }
-.kpi-num { font-family: "IBM Plex Mono", monospace; font-size: 30px; font-weight: 700; margin-top: 6px; }
-.kpi-role { font-size: 21px; font-weight: 800; color: var(--accent); margin-top: 8px; }
-.main-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; margin-top: 10px; }
-.sec-title { font-family: "Outfit", "Inter", sans-serif; font-size: 22px; margin: 0 0 6px; font-weight: 700; letter-spacing: -0.015em; }
-.sec-desc { color: var(--mute); font-size: 14px; margin: 0 0 18px; }
-.skill-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
-.sk-chip { cursor: pointer; padding: 7px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); font: 600 13px "IBM Plex Mono", monospace; }
-.sk-chip.on { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
-.cov-banner { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand h1 { font-family: "Outfit", "Inter", sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; margin: 0; line-height: 1; }
+.pill-live { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; padding: 4px 10px; border-radius: 6px; background: var(--surface-2); color: var(--mute); border: 1px solid var(--border); }
+.theme-btn { cursor: pointer; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font: 500 13px "Inter", sans-serif; transition: border-color 0.15s; }
+.theme-btn:hover { border-color: var(--mute); }
+.hero-sub { color: var(--mute); font-size: 15px; max-width: 680px; margin: 16px 0 24px; }
+.filter-section { margin-bottom: 16px; }
+.filter-label { font: 600 11px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mute); margin-bottom: 8px; display: block; }
+.pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { cursor: pointer; padding: 6px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--mute); font: 500 13px "Inter", sans-serif; transition: all 0.15s; }
+.chip:hover { color: var(--ink); border-color: var(--mute); }
+.chip.active { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600; }
+.kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow); }
+.kpi-num { font-family: "IBM Plex Mono", monospace; font-size: 28px; font-weight: 600; margin-top: 4px; letter-spacing: -0.02em; }
+.kpi-role { font-size: 19px; font-weight: 700; color: var(--ink); margin-top: 8px; }
+.main-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; margin-top: 8px; }
+.sec-title { font-family: "Outfit", "Inter", sans-serif; font-size: 19px; margin: 0 0 4px; font-weight: 700; letter-spacing: -0.015em; }
+.sec-desc { color: var(--mute); font-size: 13.5px; margin: 0 0 16px; }
+.skill-group { margin-bottom: 12px; }
+.skill-group-lbl { font-size: 11px; font-weight: 600; color: var(--mute); margin-bottom: 6px; display: block; }
+.skill-cloud { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.sk-chip { cursor: pointer; padding: 5px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); color: var(--mute); font: 500 12.5px "IBM Plex Mono", monospace; transition: all 0.12s; }
+.sk-chip:hover { color: var(--ink); border-color: var(--mute); }
+.sk-chip.on { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600; }
+.cov-banner { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin: 16px 0; }
 .cov-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; }
-.cov-big { font-family: "IBM Plex Mono", monospace; font-size: 26px; font-weight: 700; }
-.cov-unlock { font-weight: 700; color: var(--accent-2); font-size: 15px; }
-.bar-bg { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 12px 0 8px; }
-.bar-fg { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; transition: width 0.35s ease; }
-.unlock-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.cov-big { font-family: "IBM Plex Mono", monospace; font-size: 24px; font-weight: 600; }
+.cov-unlock { font-weight: 600; color: var(--accent-2); font-size: 13.5px; }
+.bar-bg { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 10px 0 8px; }
+.bar-fg { height: 100%; background: var(--accent-2); border-radius: 999px; transition: width 0.3s ease; }
+.unlock-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
 .unlock-row:last-child { border-bottom: none; }
-.demand-row { margin-bottom: 14px; cursor: pointer; }
-.demand-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
-.demand-track { height: 9px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
-.demand-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.3s; }
-.jobs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
-.job-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-.job-card:hover { border-color: var(--accent); }
-.job-title { font-size: 16px; font-weight: 700; margin: 0 0 4px; line-height: 1.35; }
-.job-meta { font-size: 13px; color: var(--mute); }
-.tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag { font: 600 11px "IBM Plex Mono", monospace; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); }
-.tag.matched { background: rgba(5, 150, 105, 0.14); color: var(--accent-2); border-color: var(--accent-2); }
-.apply-btn { display: inline-block; text-align: center; padding: 9px 14px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font: 700 13px "Plus Jakarta Sans", sans-serif; text-decoration: none; border: 1px solid var(--border); }
-.apply-btn:hover { background: var(--accent); color: #fff; }
-.ai-box { display: flex; gap: 10px; margin-top: 12px; }
-.ai-input { flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); font: 500 14px "Plus Jakarta Sans", sans-serif; }
-.ai-btn { cursor: pointer; padding: 12px 20px; border-radius: 12px; border: none; background: var(--accent); color: #fff; font: 700 14px "Plus Jakarta Sans", sans-serif; }
-.ai-ans { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); font-size: 14px; line-height: 1.6; }
+.demand-row { margin-bottom: 13px; cursor: pointer; }
+.demand-head { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 500; margin-bottom: 5px; }
+.demand-track { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.demand-fill { height: 100%; background: var(--accent-2); border-radius: 999px; transition: width 0.3s; }
+.jobs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+.job-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: border-color 0.15s; }
+.job-card:hover { border-color: var(--mute); }
+.job-title { font-size: 15px; font-weight: 600; margin: 0 0 4px; line-height: 1.4; }
+.job-meta { font-size: 12.5px; color: var(--mute); }
+.tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { font: 500 11px "IBM Plex Mono", monospace; padding: 2px 8px; border-radius: 5px; background: var(--surface-2); color: var(--mute); border: 1px solid var(--border); }
+.tag.matched { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.apply-btn { display: inline-block; text-align: center; padding: 8px 12px; border-radius: 8px; background: var(--surface-2); color: var(--ink); font: 600 12.5px "Inter", sans-serif; text-decoration: none; border: 1px solid var(--border); transition: all 0.15s; }
+.apply-btn:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.ai-box { display: flex; gap: 8px; margin-top: 10px; }
+.ai-input { flex: 1; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); font: 400 13.5px "Inter", sans-serif; }
+.ai-btn { cursor: pointer; padding: 10px 18px; border-radius: 8px; border: none; background: var(--accent); color: var(--bg); font: 600 13.5px "Inter", sans-serif; }
+.ai-ans { margin-top: 12px; padding: 12px 14px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-size: 13.5px; line-height: 1.55; }
 @media (max-width: 860px) { .main-grid, .jobs-grid { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: 1fr; } }
