@@ -8,7 +8,7 @@ import requests
 USAJOBS_URL = "https://" + ".".join(["data", "usajobs", "gov"]) + "/api/search"
 ADZUNA_BASE = "https://" + ".".join(["api", "adzuna", "com"]) + "/v1/api/jobs/"
 
-def fetch_usajobs(api_key: str, user_agent_email: str, results_per_page: int = 50) -> List[dict]:
+def fetch_usajobs(api_key: str, user_agent_email: str, results_per_page: int = 250) -> List[dict]:
     """Pull US federal IT and data vacancies from the official USAJOBS Search API."""
     headers = {"Host": "data.usajobs.gov", "User-Agent": user_agent_email, "Authorization-Key": api_key}
     params = {"JobCategoryCode": "2210;1550;1560", "ResultsPerPage": results_per_page}
