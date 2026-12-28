@@ -78,7 +78,7 @@ JOIN role_totals rt
     ON sc.country = rt.country
     AND sc.canonical_role = rt.canonical_role
     AND sc.experience_tier = rt.experience_tier
-ORDER BY sc.country, sc.canonical_role, sc.skill_share_pct DESC;
+ORDER BY sc.country, sc.canonical_role, skill_share_pct DESC;
 
 
 -- 3. Skill co-occurrence pairs (market-basket analysis)
