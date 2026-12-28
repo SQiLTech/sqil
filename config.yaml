@@ -76,13 +76,13 @@ role_rules:
       - "\\b(data scientist|quantitative analyst|decision scientist|research scientist)\\b"
   - role: Data Analyst
     patterns:
-      - "\\b(data analyst|business intelligence|bi developer|bi analyst|reporting analyst|datenanalyst)\\b"
+      - "\\b(data analyst|data & analytics|insights analyst|business intelligence|bi developer|bi analyst|reporting analyst|datenanalyst)\\b"
   - role: DevOps / Cloud Engineer
     patterns:
-      - "\\b(devops|site reliability|sre|platform engineer|cloud engineer|cloud architect|infrastructure engineer)\\b"
+      - "\\b(devops|site reliability|sre|platform engineer|cloud engineer|cloud architect|cloud specialist|infrastructure engineer|solutions architect|solution architect)\\b"
   - role: Cybersecurity Engineer
     patterns:
-      - "\\b(cybersecurity|cyber security|information security|infosec|soc analyst|security engineer|penetration tester|appsec)\\b"
+      - "\\b(cybersecurity|cyber security|ict security|information security|infosec|soc analyst|security analyst|security engineer|penetration tester|appsec)\\b"
   - role: Mobile App Developer
     patterns:
       - "\\b(ios developer|android developer|react native|flutter|mobile developer|mobile engineer)\\b"
@@ -97,7 +97,7 @@ role_rules:
       - "\\b(database administrator|dba|database engineer|sql server developer)\\b"
   - role: Software Engineer
     patterns:
-      - "\\b(software engineer|software developer|sde|software development engineer|full stack|fullstack|backend|front end|frontend|web developer|softwareentwickler)\\b"
+      - "\\b(software engineer|software developer|developer programmer|analyst programmer|sde|software development engineer|full[\\s-]stack|back[\\s-]end|front[\\s-]end|web developer|application developer|softwareentwickler)\\b"
 
 skills:
   Languages:
