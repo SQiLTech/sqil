@@ -31,5 +31,5 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m unittest discover -s tests
 PYTHONPATH=. python src/ingest.py --dry-run
-PYTHONPATH=. streamlit run src/app.py
+PYTHONPATH=. uvicorn src.api:app --reload --port 8000
 ```
