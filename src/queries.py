@@ -6,6 +6,8 @@ representative sample dataset is returned so the UI can be previewed offline.
 """
 
 import os
+from dotenv import load_dotenv
+load_dotenv(override=True)
 from typing import Dict, List, Set, Tuple
 import pandas as pd
 
