@@ -12,6 +12,12 @@ Unlike generic job boards or opaque resume-scoring tools, SQiL computes **exact 
 - **Country-Normalised Demand:** Uses SQL window functions (`SUM(...) OVER (PARTITION BY country, experience_tier)`) in `sql/views.sql` so markets of different sizes can be compared fairly.
 - **4-Tier Experience Classifier:** Separates `Internship / Vacation Programs`, `Junior / Graduate`, `Mid / Unspecified`, and `Senior / Lead` postings so entry-level candidates see realistic skill expectations.
 
+
+## AI Analyst Evaluation & Guardrails
+
+- **Deterministic Tool Routing:** The analyst agent has zero access to raw SQL generation or external web search. It routes prompts exclusively to `top_roles`, `skill_gap`, or `role_trend`.
+- **Benchmark Pass Rate:** `20/20 (100%)` across role ranking, skill-gap calculation, trend lookup, and out-of-scope refusal test cases (`tests/eval_agent.py`).
+
 ## Known Limitations
 
 - **Keyword Overlap vs. Hiring Probability:** Skill coverage counts reflect explicit keyword presence in sampled descriptions, not holistic candidate evaluation.

@@ -3,6 +3,7 @@
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+from src.agent import answer_question
 from src.queries import compute_factual_coverage, load_market_snapshot
 from src.ui import build_base_css, get_theme, render_header_html
 
@@ -54,7 +55,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-tab_checker, tab_demand, tab_method = st.tabs(["Skill Coverage Checker", "Role Demand & Skill Weights", "Methodology & Governance"])
+tab_checker, tab_demand, tab_agent, tab_method = st.tabs(["Skill Coverage Checker", "Role Demand & Skill Weights", "AI Market Analyst", "Methodology & Governance"])
 
 with tab_checker:
     if filtered.empty:
@@ -125,6 +126,23 @@ with tab_demand:
             sk_df["Frequency (%)"] = (sk_df["Postings"] / len(role_ads) * 100).round(1)
             st.dataframe(sk_df, use_container_width=True, hide_index=True)
 
+
+with tab_agent:
+    st.markdown("#### Constrained Labour Market Analyst")
+    st.caption("Answers questions strictly by calling three read-only database tools (top_roles, skill_gap, role_trend). Capped at 8 queries per session.")
+    if "agent_queries" not in st.session_state:
+        st.session_state["agent_queries"] = 0
+    q_input = st.text_input("Ask a question about CS roles, countries, or skill gaps", placeholder="e.g., I know Python and SQL. What should I learn next for Data Engineer?")
+    if st.button("Run Grounded Query", type="primary") and q_input.strip():
+        if st.session_state["agent_queries"] >= 8:
+            st.warning("Session query limit reached (8/8). Refresh the page to start a new session.")
+        else:
+            st.session_state["agent_queries"] += 1
+            out = answer_question(q_input.strip(), postings, ps, skills, last_updated)
+            st.markdown(f"<div class='hero-box'><div class='kpi-label'>Tool Called: {out['tool_used']}</div><p style='margin-top:8px;font-size:1rem;'>{out['answer']}</p></div>", unsafe_allow_html=True)
+            if out["data"]:
+                with st.expander("Inspect raw tool JSON payload"):
+                    st.json(out["data"])
 with tab_method:
     st.markdown("### Glass-Box Analytical Methodology")
     st.markdown("- **Country Normalisation:** Raw posting counts are converted into within-country shares (%) using SQL window functions so large markets do not distort smaller ones.")
