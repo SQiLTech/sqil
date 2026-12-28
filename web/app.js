@@ -126,7 +126,7 @@ function render() {
     jGrid.innerHTML = "";
     const showAds = roleAds.length ? roleAds : fp;
     document.getElementById("jobsSub").textContent = `Showing ${showAds.length} sampled ${STATE.role || ""} postings. Green tags match your active stack.`;
-    showAds.slice(0, 30).forEach(ad => {
+    showAds.slice(0, 120).forEach(ad => {
       const tags = (ad.skills && ad.skills.length)
         ? ad.skills.map(s => `<span class="tag${STATE.selected.has(s) ? " matched" : ""}">${s}</span>`).join("")
         : `<span class="tag">No keywords matched</span>`;
@@ -167,7 +167,7 @@ async function init() {
   const sCloud = document.getElementById("skillCloud");
   const activeSkillSet = new Set(data.postings.flatMap(p => p.skills));
   const displaySkills = data.skills.filter(s => activeSkillSet.has(s.name) || STATE.selected.has(s.name));
-  (displaySkills.length ? displaySkills : data.skills.slice(0, 24)).forEach(s => {
+  (displaySkills.length ? displaySkills : data.skills.slice(0, 120)).forEach(s => {
     const b = document.createElement("button");
     b.className = "sk-chip" + (STATE.selected.has(s.name) ? " on" : "");
     b.textContent = s.name;
