@@ -5,6 +5,7 @@ import os
 import sys
 from typing import Dict, List
 from dotenv import load_dotenv
+import psycopg2
 import yaml
 from src.classifier import TaxonomyMatcher, clean_text
 from src.fetchers import fetch_adzuna, fetch_usajobs, get_sample_dry_run_records
@@ -66,7 +67,6 @@ def process_records(records: List[dict], config: dict, dry_run: bool = False) ->
     db_url = os.getenv("SUPABASE_DB_URL")
     if not db_url:
         raise RuntimeError("SUPABASE_DB_URL is not set in environment.")
-    import psycopg2
     conn = psycopg2.connect(db_url)
     try:
         with conn:
