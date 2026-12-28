@@ -107,3 +107,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Figtre
   .pill-row::-webkit-scrollbar { display: none; }
   .chip { flex: 0 0 auto; scroll-snap-align: start; }
 }
+
+/* Counter-rotating orbital aperture logo physics */
+.ring-outer, .ring-inner { transform-origin: 24px 24px; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+.brand:hover .ring-outer { transform: rotate(45deg); }
+.brand:hover .ring-inner { transform: rotate(-45deg); }
