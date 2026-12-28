@@ -38,6 +38,17 @@ INSERT INTO data_sources (
     'https://https://adzuna.com',
     TRUE
 )
+,
+(
+    'jooble',
+    'Jooble Partner REST API',
+    'research_evaluation',
+    'Aggregated global vacancy metadata for UAE, China, and Singapore with source attribution.',
+    TRUE,
+    'Global job listings aggregated via Jooble',
+    'https://jooble.org',
+    TRUE
+)
 ON CONFLICT (source_id) DO NOTHING;
 
 -- 2. Cleaned, deduplicated, role-mapped job postings (metadata only, zero full descriptions)
@@ -115,3 +126,14 @@ CREATE TABLE IF NOT EXISTS skill_supply_events (
     selected_skills TEXT[] NOT NULL,
     skill_count SMALLINT NOT NULL
 );
+
+-- Least-privilege web role: read-only analytics + append-only anonymous supply telemetry
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'web_reader') THEN
+        CREATE ROLE web_reader NOLOGIN;
+    END IF;
+END
+$$;
+GRANT SELECT ON postings, skills, posting_skills, daily_role_counts, data_sources TO web_reader;
+GRANT INSERT ON skill_supply_events TO web_reader;

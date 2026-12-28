@@ -39,6 +39,22 @@ countries:
     provider: adzuna
     enabled: true
 
+  - code: ae
+    name: United Arab Emirates
+    region: Middle East
+    provider: jooble
+    enabled: true
+  - code: cn
+    name: China
+    region: Asia-Pacific
+    provider: jooble
+    enabled: true
+  - code: sg
+    name: Singapore
+    region: Asia-Pacific
+    provider: jooble
+    enabled: true
+
 experience_rules:
   internship:
     - "\\b(intern|internship|co-op|summer analyst|winter analyst|industrial placement|vacation program|vacationer|student placement|werkstudent|praktikum)\\b"
