@@ -15,9 +15,9 @@
       <h1>SQiL</h1>
       <span class="pill-live" id="freshness">Loading live database...</span>
     </div>
-    <button class="theme-btn" id="themeToggle">Dark Mode</button>
+    <div style="display:flex;gap:8px;align-items:center"><select id="langSelect" class="theme-btn" aria-label="Language"><option value="en">EN</option><option value="de">DE</option><option value="zh">ZH</option><option value="hi">HI</option><option value="fr">FR</option></select><button class="theme-btn" id="themeToggle">Dark Mode</button></div>
   </header>
-  <p class="hero-sub">Global Computer Science Labour Market Intelligence. Filter live markets and seniority tiers, toggle your technical stack to see exact 100% posting coverage, and inspect every underlying job listing.</p>
+  <p class="hero-sub" id="heroSub">Global Computer Science Labour Market Intelligence. Filter live markets and seniority tiers, toggle your technical stack to see exact 100% posting coverage, and inspect every underlying job listing.</p>
   <div class="filter-section"><span class="filter-label">Market / Country</span><div class="pill-row" id="countryPills"></div></div>
   <div class="filter-section"><span class="filter-label">Experience Tier</span><div class="pill-row" id="tierPills"></div></div>
   <section class="kpi-grid">
@@ -70,6 +70,7 @@
     <span>Market data powered by Adzuna &amp; USAJOBS.gov</span>
   </footer>
 </div>
+<script src="/static/translations.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>

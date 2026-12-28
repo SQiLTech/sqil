@@ -1,6 +1,6 @@
-const COUNTRY_NAMES = { ALL: "All Markets", au: "Australia", gb: "United Kingdom", us: "United States", de: "Germany", in: "India", za: "South Africa", ca: "Canada" };
+const COUNTRY_NAMES = { ALL: "All Markets", au: "Australia", gb: "United Kingdom", us: "United States", de: "Germany", in: "India", za: "South Africa", ca: "Canada", ae: "UAE", cn: "China", sg: "Singapore" };
 const TIER_NAMES = { ALL: "All Levels", internship: "Internships & Vacation", junior: "Junior / Grad", mid_unspecified: "Mid / Unspecified", senior: "Senior / Lead" };
-const STATE = { postings: [], skills: [], country: "ALL", tier: "ALL", role: null, selected: new Set(["Python", "SQL", "Git"]) };
+const STATE = { postings: [], skills: [], country: "ALL", tier: "ALL", role: null, selected: new Set(["Python", "SQL", "Git"]), lang: "en", lastTelemetryKey: "" };
 
 document.getElementById("themeToggle").onclick = () => {
   const isDark = document.body.getAttribute("data-theme") === "dark";
@@ -11,6 +11,55 @@ document.getElementById("themeToggle").onclick = () => {
 function filteredPostings() {
   return STATE.postings.filter(p => (STATE.country === "ALL" || p.country === STATE.country) && (STATE.tier === "ALL" || p.tier === STATE.tier));
 }
+
+
+let telemetryTimer = null;
+function scheduleSupplyTelemetry() {
+  clearTimeout(telemetryTimer);
+  telemetryTimer = setTimeout(() => {
+    if (!STATE.role || STATE.selected.size === 0) return;
+    const sortedSk = [...STATE.selected].sort();
+    const key = `${STATE.country}|${STATE.role}|${STATE.tier}|${sortedSk.join(",")}`;
+    if (key === STATE.lastTelemetryKey) return;
+    STATE.lastTelemetryKey = key;
+    fetch("/api/telemetry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ country: STATE.country, target_role: STATE.role, experience_tier: STATE.tier, selected_skills: sortedSk }),
+    }).catch(() => {});
+  }, 1800);
+}
+
+function applyLanguage() {
+  const dict = (window.SQIL_I18N && window.SQIL_I18N[STATE.lang]) || (window.SQIL_I18N && window.SQIL_I18N.en);
+  if (!dict) return;
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setTxt("heroSub", dict.subtitle);
+  const fLabels = document.querySelectorAll(".filter-label");
+  if (fLabels[0]) fLabels[0].textContent = dict.marketLabel;
+  if (fLabels[1]) fLabels[1].textContent = dict.tierLabel;
+  if (fLabels[2]) fLabels[2].textContent = dict.kpiPostings;
+  if (fLabels[3]) fLabels[3].textContent = dict.kpiEmployers;
+  if (fLabels[4]) fLabels[4].textContent = dict.kpiTopRole;
+  if (fLabels[5]) fLabels[5].textContent = dict.roleLabel;
+  if (fLabels[6]) fLabels[6].textContent = dict.covLabel;
+  const titles = document.querySelectorAll(".sec-title");
+  if (titles[0]) titles[0].textContent = dict.checkerTitle;
+  if (titles[1]) titles[1].textContent = dict.demandTitle;
+  if (titles[2]) titles[2].textContent = dict.aiTitle;
+  if (titles[3]) titles[3].textContent = dict.jobsTitle;
+  const descs = document.querySelectorAll(".sec-desc");
+  if (descs[0]) descs[0].textContent = dict.checkerDesc;
+  if (descs[1]) descs[1].textContent = dict.demandDesc;
+  if (descs[2]) descs[2].textContent = dict.aiDesc;
+  const aiIn = document.getElementById("aiInput"); if (aiIn) aiIn.placeholder = dict.aiPlaceholder;
+  setTxt("aiBtn", dict.askBtn);
+  const isDark = document.body.getAttribute("data-theme") === "dark";
+  setTxt("themeToggle", isDark ? dict.lightMode : dict.darkMode);
+}
+
+const langSel = document.getElementById("langSelect");
+if (langSel) { langSel.onchange = (e) => { STATE.lang = e.target.value; applyLanguage(); render(); }; }
 
 function render() {
   const fp = filteredPostings();
@@ -72,6 +121,7 @@ function render() {
   });
 
   const jGrid = document.getElementById("jobsGrid");
+  scheduleSupplyTelemetry();
   jGrid.innerHTML = "";
   const showAds = STATE.role ? roleAds : fp;
   document.getElementById("jobsSub").textContent = `Showing ${showAds.length} sampled ${STATE.role || ""} postings. Green tags match your active stack.`;
@@ -118,6 +168,7 @@ async function init() {
     b.onclick = () => { if (STATE.selected.has(s.name)) { STATE.selected.delete(s.name); b.classList.remove("on"); } else { STATE.selected.add(s.name); b.classList.add("on"); } render(); };
     sCloud.appendChild(b);
   });
+  applyLanguage();
   render();
 }
 
