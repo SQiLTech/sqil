@@ -6,7 +6,7 @@ from src.agent_helpers import extract_entities, polish_with_gemini
 from src.agent_tools import tool_role_trend, tool_skill_gap, tool_top_roles
 
 IN_SCOPE_KEYWORDS = {
-    "role", "roles", "job", "jobs", "demand", "skill", "skills", "learn", "next",
+    "role", "roles", "job", "jobs", "demand", "skill", "skills", "learn",
     "python", "sql", "aws", "docker", "engineer", "analyst", "scientist", "developer",
     "security", "cloud", "internship", "junior", "senior", "australia", "us", "germany",
     "india", "uk", "canada", "south africa", "compare", "match", "coverage", "trend",
