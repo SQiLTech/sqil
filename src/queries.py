@@ -26,7 +26,7 @@ def load_market_snapshot() -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, st
         conn = get_db_connection()
         if conn is not None:
             postings = pd.read_sql(
-                "SELECT id, source_id, country, canonical_role, experience_tier, company, posted_date FROM postings WHERE posted_date >= CURRENT_DATE - INTERVAL '30 days';",
+                "SELECT id, source_id, country, canonical_role, experience_tier, company, posted_date FROM postings WHERE posted_date >= CURRENT_DATE - INTERVAL '90 days';",
                 conn,
             )
             ps = pd.read_sql("SELECT posting_id, skill_id FROM posting_skills;", conn)

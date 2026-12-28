@@ -29,7 +29,7 @@ def get_market_data():
         conn = get_db_connection()
         if conn is not None:
             with conn.cursor() as cur:
-                cur.execute("SELECT id, raw_title, location, redirect_url FROM postings WHERE posted_date >= CURRENT_DATE - INTERVAL '30 days';")
+                cur.execute("SELECT id, raw_title, location, redirect_url FROM postings WHERE posted_date >= CURRENT_DATE - INTERVAL '90 days';")
                 for pid, rtitle, loc, rurl in cur.fetchall():
                     extra_map[pid] = {"raw_title": rtitle, "location": loc or "", "redirect_url": rurl or ""}
     except Exception:
