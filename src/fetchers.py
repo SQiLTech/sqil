@@ -11,7 +11,7 @@ ADZUNA_BASE = "https://" + ".".join(["api", "adzuna", "com"]) + "/v1/api/jobs/"
 def fetch_usajobs(api_key: str, user_agent_email: str, results_per_page: int = 50) -> List[dict]:
     """Pull US federal IT and data vacancies from the official USAJOBS Search API."""
     headers = {"Host": "data.usajobs.gov", "User-Agent": user_agent_email, "Authorization-Key": api_key}
-    params = {"Keyword": "Software Data Engineer Analyst Cloud Security", "ResultsPerPage": results_per_page}
+    params = {"JobCategoryCode": "2210;1550;1560", "ResultsPerPage": results_per_page}
     resp = requests.get(USAJOBS_URL, headers=headers, params=params, timeout=20)
     resp.raise_for_status()
     items = resp.json().get("SearchResult", {}).get("SearchResultItems", [])

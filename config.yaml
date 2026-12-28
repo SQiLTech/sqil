@@ -73,7 +73,7 @@ role_rules:
       - "\\b(data engineer|analytics engineer|etl developer|big data|data platform|data pipeline)\\b"
   - role: Data Scientist
     patterns:
-      - "\\b(data scientist|quantitative analyst|decision scientist|research scientist)\\b"
+      - "\\b(data scientist|computer scientist|quantitative analyst|decision scientist|research scientist)\\b"
   - role: Data Analyst
     patterns:
       - "\\b(data analyst|data & analytics|insights analyst|business intelligence|bi developer|bi analyst|reporting analyst|datenanalyst)\\b"
@@ -91,7 +91,7 @@ role_rules:
       - "\\b(sdet|test automation|qa engineer|quality assurance engineer|automation tester)\\b"
   - role: Systems / Network Engineer
     patterns:
-      - "\\b(systems administrator|sysadmin|systems engineer|network engineer|network architect)\\b"
+      - "\\b(systems administrator|sysadmin|systems engineer|network engineer|network architect|it specialist|information technology specialist)\\b"
   - role: Database Administrator
     patterns:
       - "\\b(database administrator|dba|database engineer|sql server developer)\\b"
