@@ -84,3 +84,26 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Figtre
 .ai-ans { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); font-size: 14px; line-height: 1.6; }
 .site-footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--mute); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 @media (max-width: 860px) { .main-grid, .jobs-grid { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: 1fr; } }
+
+/* Lively motion, spring hovers, cursor spotlight, and touch swipe tracks */
+.sqil-logo { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease; flex-shrink: 0; }
+.brand:hover .sqil-logo { transform: rotate(-6deg) scale(1.07); filter: drop-shadow(0 8px 18px rgba(79, 70, 229, 0.35)); }
+.live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #10B981; margin-right: 7px; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); animation: pulseDot 2s infinite; }
+@keyframes pulseDot { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); } 70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
+.card, .job-card, .filter-dock { position: relative; overflow: hidden; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.2s ease; }
+.card::after, .job-card::after { content: ""; position: absolute; inset: 0; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(79, 70, 229, 0.08), transparent 65%); opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
+.card:hover::after, .job-card:hover::after { opacity: 1; }
+.job-card:hover { transform: translateY(-4px) scale(1.006); box-shadow: 0 14px 30px rgba(49, 46, 129, 0.11); }
+.chip, .sk-chip, .nav-pill, .ai-btn, .apply-btn { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, color 0.18s ease, box-shadow 0.2s ease, border-color 0.18s ease; }
+.chip:active, .sk-chip:active, .nav-pill:active, .ai-btn:active, .apply-btn:active { transform: scale(0.95) !important; }
+.sk-chip:hover { transform: translateY(-2px) scale(1.03); }
+.sk-chip.on { transform: translateY(-1px); }
+.demand-row { transition: transform 0.2s ease, background 0.18s ease; }
+.demand-row:hover { transform: translateX(4px); }
+@keyframes cardRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.job-card { animation: cardRise 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (max-width: 768px) {
+  .pill-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+  .pill-row::-webkit-scrollbar { display: none; }
+  .chip { flex: 0 0 auto; scroll-snap-align: start; }
+}
