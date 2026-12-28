@@ -120,19 +120,25 @@ function render() {
     uList.appendChild(d);
   });
 
-  const jGrid = document.getElementById("jobsGrid");
   scheduleSupplyTelemetry();
-  jGrid.innerHTML = "";
-  const showAds = STATE.role ? roleAds : fp;
-  document.getElementById("jobsSub").textContent = `Showing ${showAds.length} sampled ${STATE.role || ""} postings. Green tags match your active stack.`;
-  showAds.slice(0, 24).forEach(ad => {
-    const tags = ad.skills.length ? ad.skills.map(s => `<span class="tag${STATE.selected.has(s) ? " matched" : ""}">${s}</span>`).join("") : `<span class="tag">No keywords matched</span>`;
-    const link = ad.redirect_url ? `<a class="apply-btn" href="${ad.redirect_url}" target="_blank" rel="noopener">View Official Listing &rarr;</a>` : "";
-    const card = document.createElement("div");
-    card.className = "job-card";
-    card.innerHTML = `<div><div class="job-title">${ad.title}</div><div class="job-meta">${ad.company} &middot; ${ad.location} &middot; ${TIER_NAMES[ad.tier] || ad.tier} &middot; ${ad.posted_date}</div></div><div class="tag-row">${tags}</div>${link}`;
-    jGrid.appendChild(card);
-  });
+  const jGrid = document.getElementById("jobsGrid");
+  if (jGrid) {
+    jGrid.innerHTML = "";
+    const showAds = roleAds.length ? roleAds : fp;
+    document.getElementById("jobsSub").textContent = `Showing ${showAds.length} sampled ${STATE.role || ""} postings. Green tags match your active stack.`;
+    showAds.slice(0, 30).forEach(ad => {
+      const tags = (ad.skills && ad.skills.length)
+        ? ad.skills.map(s => `<span class="tag${STATE.selected.has(s) ? " matched" : ""}">${s}</span>`).join("")
+        : `<span class="tag">No keywords matched</span>`;
+      const link = ad.redirect_url
+        ? `<a class="apply-btn" href="${ad.redirect_url}" target="_blank" rel="noopener">View Official Listing &rarr;</a>`
+        : "";
+      const card = document.createElement("div");
+      card.className = "job-card";
+      card.innerHTML = `<div><div class="job-title">${ad.title}</div><div class="job-meta">${ad.company} &middot; ${ad.location} &middot; ${TIER_NAMES[ad.tier] || ad.tier} &middot; ${ad.posted_date}</div></div><div class="tag-row">${tags}</div>${link}`;
+      jGrid.appendChild(card);
+    });
+  }
 }
 
 async function init() {
