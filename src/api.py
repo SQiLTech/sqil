@@ -4,6 +4,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from typing import List
 from pydantic import BaseModel
 from src.agent import answer_question
 from src.queries import get_db_connection, load_market_snapshot
@@ -73,6 +74,37 @@ def ask_analyst(req: AskRequest):
         raise HTTPException(status_code=400, detail="Question must be between 1 and 300 characters.")
     postings, ps, skills, last_updated, _ = load_market_snapshot()
     return answer_question(q, postings, ps, skills, last_updated)
+
+
+class TelemetryRequest(BaseModel):
+    country: str
+    target_role: str
+    experience_tier: str
+    selected_skills: List[str]
+
+@app.post("/api/telemetry")
+def log_supply_telemetry(req: TelemetryRequest):
+    """Record day-level, zero-PII talent-supply skill combinations into skill_supply_events."""
+    clean_skills = sorted({s.strip()[:60] for s in req.selected_skills if s.strip()})[:30]
+    if not clean_skills or not req.target_role.strip():
+        return {"recorded": False}
+    conn = None
+    try:
+        conn = get_db_connection()
+        if conn is not None:
+            with conn:
+                with conn.cursor() as cur:
+                    cur.execute(
+                        "INSERT INTO skill_supply_events (country, target_role, experience_tier, selected_skills, skill_count) VALUES (%s, %s, %s, %s, %s);",
+                        (req.country.lower()[:10], req.target_role.strip()[:100], req.experience_tier.strip()[:30], clean_skills, len(clean_skills)),
+                    )
+            return {"recorded": True}
+    except Exception:
+        pass
+    finally:
+        if conn is not None:
+            conn.close()
+    return {"recorded": False}
 
 app.mount("/static", StaticFiles(directory="web"), name="static")
 
