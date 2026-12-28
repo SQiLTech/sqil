@@ -1,0 +1,38 @@
+name: Daily SQiL Ingestion and Tests
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  test-and-ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests and dry-run pipeline check
+        run: |
+          python -m unittest discover -s tests
+          PYTHONPATH=. python src/ingest.py --dry-run
+
+      - name: Run daily live ingestion (when secrets are configured)
+        if: github.event_name != 'push' && env.SUPABASE_DB_URL != ''
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
+          USAJOBS_USER_AGENT: ${{ secrets.USAJOBS_USER_AGENT }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+        run: PYTHONPATH=. python src/ingest.py
