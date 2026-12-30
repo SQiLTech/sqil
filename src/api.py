@@ -15,6 +15,10 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "P
 class AskRequest(BaseModel):
     question: str
 
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
 @app.get("/api/market")
 def get_market_data():
     """Return postings with extracted skills, raw_title, location, redirect_url, and freshness."""
