@@ -34,7 +34,7 @@
   </section>
   <section class="kpi-grid">
     <div class="card kpi-card"><span class="filter-label">Sampled CS Postings</span><div class="kpi-num" id="kpiPostings">0</div><span class="kpi-foot">Deduplicated active roles</span></div>
-    <div class="card kpi-card"><span class="filter-label">Unique Employers</span><div class="kpi-num" id="kpiEmployers">0</div><span class="kpi-foot">Verified hiring organisations</span></div>
+    <div class="card kpi-card"><span class="filter-label">Unique Employers</span><div class="kpi-num" id="kpiEmployers">0</div><span class="kpi-foot">Distinct hiring organisations</span></div>
     <div class="card kpi-card"><span class="filter-label">Highest Demand Role</span><div class="kpi-role" id="kpiTopRole">-</div><span class="kpi-foot">Leading share in active filter</span></div>
   </section>
   <div class="main-grid">
@@ -45,7 +45,7 @@
       <div class="skill-cloud" id="skillCloud"></div>
       <div class="cov-banner">
         <div class="cov-top">
-          <div><span class="filter-label">Exact 100% Requirement Coverage</span><div class="cov-big" id="covStat">0 of 0 (0%)</div></div>
+          <div><span class="filter-label">Coverage of Detected Skills</span><div class="cov-big" id="covStat">0 of 0 (0%)</div></div>
           <div class="cov-unlock" id="covNext">Select a role</div>
         </div>
         <div class="bar-bg"><div class="bar-fg" id="covBar" style="width:0%"></div></div>
@@ -72,13 +72,23 @@
   </div>
   <section class="card" style="margin-top:24px">
     <div class="jobs-header">
-      <div><h2 class="sec-title">Sampled Live Job Listings</h2><p class="sec-desc" id="jobsSub">Showing verified postings matching your active filters.</p></div>
+      <div><h2 class="sec-title">Sampled Live Job Listings</h2><p class="sec-desc" id="jobsSub">Showing sampled postings matching your active filters.</p></div>
     </div>
     <div class="jobs-grid" id="jobsGrid"></div>
   </section>
+  <section class="card" style="margin-top:24px">
+    <h2 class="sec-title">How SQiL Works &amp; Known Limitations</h2>
+    <p class="sec-desc">Glass-box methodology behind the numbers above:</p>
+    <div class="jobs-grid">
+      <div><strong>1. Snippet-Based Keyword Extraction</strong><p class="sec-desc">APIs often return summary snippets rather than full descriptions. Skills are extracted transiently in RAM using deterministic regex rules; postings with zero detected skills are excluded from the coverage denominator above.</p></div>
+      <div><strong>2. Country-Normalised Shares</strong><p class="sec-desc">Role demand is normalised within each country and experience tier so larger markets do not distort smaller ones. Small filter slices reflect recent API samples rather than total national job counts.</p></div>
+      <div><strong>3. Constrained AI Analyst</strong><p class="sec-desc">The analyst cannot write raw SQL or browse the web. It routes questions exclusively to three read-only Python/SQL tools and refuses out-of-scope prompts.</p></div>
+      <div><strong>4. Copyright &amp; Source Governance</strong><p class="sec-desc">Full employer text is never stored in PostgreSQL. Every listing links directly back to its originating job board or official government portal.</p></div>
+    </div>
+  </section>
   <footer class="site-footer">
     <span>SQiL Labour Market Intelligence &middot; Built with Fraunces &amp; Figtree &middot; Glass-box SQL &amp; deterministic extraction</span>
-    <span>Market data via USAJOBS.gov, Adzuna, Remotive, Arbeitnow &amp; Jobicy</span>
+    <span>Data sources: <a href="https://www.usajobs.gov" target="_blank" rel="noopener" style="color:inherit">USAJOBS.gov</a>, <a href="https://www.adzuna.com" target="_blank" rel="noopener" style="color:inherit">Adzuna</a>, <a href="https://remotive.com" target="_blank" rel="noopener" style="color:inherit">Remotive</a>, <a href="https://www.arbeitnow.com" target="_blank" rel="noopener" style="color:inherit">Arbeitnow</a> &amp; <a href="https://jobicy.com" target="_blank" rel="noopener" style="color:inherit">Jobicy</a></span>
   </footer>
 </div>
 <script src="/static/translations.js"></script>
