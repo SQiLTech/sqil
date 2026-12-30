@@ -146,8 +146,16 @@ function render() {
 }
 
 async function init() {
-  const res = await fetch("/api/market");
-  const data = await res.json();
+  let data;
+  try {
+    const res = await fetch("/api/market");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    data = await res.json();
+  } catch (err) {
+    document.getElementById("freshness").textContent = "Retrying live connection...";
+    setTimeout(init, 2500);
+    return;
+  }
   STATE.postings = data.postings;
   STATE.skills = data.skills;
   document.getElementById("freshness").innerHTML = `<span class="live-dot"></span>${data.is_live ? "LIVE DB " : "PREVIEW "}${data.last_updated}`;
