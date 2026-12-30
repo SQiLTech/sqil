@@ -1,6 +1,6 @@
 const COUNTRY_NAMES = { ALL: "All Markets", au: "Australia", gb: "United Kingdom", us: "United States", de: "Germany", in: "India", za: "South Africa", ca: "Canada", ae: "UAE", cn: "China", sg: "Singapore" };
 const TIER_NAMES = { ALL: "All Levels", internship: "Internships & Vacation", junior: "Junior / Grad", mid_unspecified: "Mid / Unspecified", senior: "Senior / Lead" };
-const STATE = { postings: [], skills: [], country: "ALL", tier: "ALL", role: null, selected: new Set(["Python", "SQL", "Git"]), lang: "en", lastTelemetryKey: "" };
+const STATE = { postings: [], skills: [], country: "ALL", tier: "ALL", remote: "ALL", role: null, selected: new Set(["Python", "SQL", "Git"]), lang: "en", lastTelemetryKey: "" };
 
 document.getElementById("themeToggle").onclick = () => {
   const isDark = document.body.getAttribute("data-theme") === "dark";
@@ -8,8 +8,16 @@ document.getElementById("themeToggle").onclick = () => {
   document.getElementById("themeToggle").textContent = isDark ? "Dark Mode" : "Light Mode";
 };
 
+
+const REMOTE_NAMES = { ALL: "All Work Modes", remote: "Remote / Telework", onsite: "On-Site / Hybrid" };
+function isRemotePosting(p) {
+  if (p.source === "remotive" || p.source === "jobicy") return true;
+  const hay = `${p.location || ""} ${p.title || ""}`.toLowerCase();
+  return /\b(remote|telework|work from home|wfh|anywhere|worldwide)\b/.test(hay);
+}
+
 function filteredPostings() {
-  return STATE.postings.filter(p => (STATE.country === "ALL" || p.country === STATE.country) && (STATE.tier === "ALL" || p.tier === STATE.tier));
+  return STATE.postings.filter(p => (STATE.country === "ALL" || p.country === STATE.country) && (STATE.tier === "ALL" || p.tier === STATE.tier) && (STATE.remote === "ALL" || (STATE.remote === "remote" ? isRemotePosting(p) : !isRemotePosting(p))));
 }
 
 
@@ -176,6 +184,16 @@ async function init() {
     b.onclick = () => { STATE.tier = k; [...tBox.children].forEach(x => x.classList.remove("active")); b.classList.add("active"); render(); };
     tBox.appendChild(b);
   });
+  const remBox = document.getElementById("remotePills");
+  if (remBox) {
+    Object.entries(REMOTE_NAMES).forEach(([k, v]) => {
+      const b = document.createElement("button");
+      b.className = "chip" + (k === "ALL" ? " active" : "");
+      b.textContent = v;
+      b.onclick = () => { STATE.remote = k; [...remBox.children].forEach(x => x.classList.remove("active")); b.classList.add("active"); render(); };
+      remBox.appendChild(b);
+    });
+  }
   const sCloud = document.getElementById("skillCloud");
   const activeSkillSet = new Set(data.postings.flatMap(p => p.skills));
   const displaySkills = data.skills.filter(s => activeSkillSet.has(s.name) || STATE.selected.has(s.name));
