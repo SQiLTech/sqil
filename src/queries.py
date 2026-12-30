@@ -96,8 +96,12 @@ def compute_factual_coverage(
     single_missing_counts: Dict[str, int] = {}
     any_missing_counts: Dict[str, int] = {}
 
+    evaluable_ads = 0
     for pid in postings["id"]:
         needed = req_map.get(pid, set())
+        if not needed:
+            continue
+        evaluable_ads += 1
         missing = needed - user_skills
         if len(missing) == 0:
             covered_count += 1
@@ -117,14 +121,14 @@ def compute_factual_coverage(
         unlock_rows.append({
             "Skill": skill_name,
             "Direct Full-Match Unlocks (+Postings)": direct_unlocks,
-            "New 100% Coverage (%)": round((new_total / total_ads) * 100, 1),
+            "New 100% Coverage (%)": round((new_total / evaluable_ads) * 100 if evaluable_ads else 0.0, 1),
             "Appears in Uncovered Ads": mentions,
         })
 
     unlock_rows.sort(key=lambda r: (r["Direct Full-Match Unlocks (+Postings)"], r["Appears in Uncovered Ads"]), reverse=True)
     return {
-        "total": total_ads,
+        "total": evaluable_ads, "sampled_total": total_ads,
         "covered": covered_count,
-        "covered_pct": round((covered_count / total_ads) * 100, 1),
+        "covered_pct": round((covered_count / evaluable_ads) * 100 if evaluable_ads else 0.0, 1),
         "unlocks": unlock_rows[:10],
     }

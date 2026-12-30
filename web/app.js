@@ -93,9 +93,11 @@ function render() {
   });
 
   const roleAds = fp.filter(p => p.role === STATE.role);
-  let covered = 0;
+  let covered = 0, evalCount = 0;
   const single = {}, anyMiss = {};
   roleAds.forEach(ad => {
+    if (!ad.skills || ad.skills.length === 0) return;
+    evalCount++;
     const miss = ad.skills.filter(s => !STATE.selected.has(s));
     if (miss.length === 0) covered++;
     else {
@@ -104,8 +106,10 @@ function render() {
     }
   });
 
-  const covPct = roleAds.length ? ((covered / roleAds.length) * 100).toFixed(1) : 0;
-  document.getElementById("covStat").textContent = `${covered} of ${roleAds.length} (${covPct}%)`;
+  const covPct = evalCount ? ((covered / evalCount) * 100).toFixed(1) : 0;
+  document.getElementById("covStat").textContent = `${covered} of ${evalCount} (${covPct}%)`;
+  const noteEl = document.querySelector(".cov-note");
+  if (noteEl) noteEl.textContent = `Evaluated across ${evalCount} of ${roleAds.length} sampled ${STATE.role || ""} postings with detected technical skills (not hiring probability).`;
   document.getElementById("covBar").style.width = `${covPct}%`;
 
   const unlocks = Object.keys(anyMiss).map(s => ({ skill: s, direct: single[s] || 0, mentions: anyMiss[s] })).sort((a, b) => b.direct - a.direct || b.mentions - a.mentions);
@@ -135,7 +139,7 @@ function render() {
         : "";
       const card = document.createElement("div");
       card.className = "job-card";
-      card.innerHTML = `<div><div class="job-title">${ad.title}</div><div class="job-meta">${ad.company} &middot; ${ad.location} &middot; ${TIER_NAMES[ad.tier] || ad.tier} &middot; ${ad.posted_date}</div></div><div class="tag-row">${tags}</div>${link}`;
+      card.innerHTML = `<div><div class="job-title">${ad.title}</div><div class="job-meta">${ad.company} &middot; ${ad.location} &middot; ${TIER_NAMES[ad.tier] || ad.tier} &middot; ${ad.posted_date} &middot; via ${(ad.source || "").toUpperCase()}</div></div><div class="tag-row">${tags}</div>${link}`;
       jGrid.appendChild(card);
     });
   }
